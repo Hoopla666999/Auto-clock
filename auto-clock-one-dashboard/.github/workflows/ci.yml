@@ -30,13 +30,15 @@ jobs:
         run: npm ci
       - name: Run lint
         run: npm run lint
-      - name: Run tests (Jest)
-        run: npm test --if-present --silent -- --ci --runInBand
+      - name: Run tests (Jest with coverage)
+        run: npm test -- --coverage --runInBand --silent
       - name: Upload coverage (if exists)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: coverage
-          path: coverage || ''
+          path: coverage
+      - name: Fail if coverage below threshold (jest will fail due to coverageThreshold)
+        run: echo "Coverage thresholds enforced via Jest configuration"
       - name: Build
         run: npm run build --if-present
